@@ -11,8 +11,8 @@ from mappolchat.minimap import (
     same_map,
 )
 
-YELLOW = (255, 221, 0)
-RED = (255, 0, 0)
+YELLOW = (255, 221, 68)
+RED = (244, 0, 0)
 BLUE = (0, 140, 255)
 
 
@@ -71,7 +71,7 @@ def test_ignores_single_pixel_noise_and_large_areas():
 
 def test_tolerance_handles_slightly_off_colours():
     img = terrain(3)
-    dot(img, 70, 40, (240, 205, 20))
+    dot(img, 70, 40, (240, 205, 90))
     assert read_minimap(img).me is not None
 
 
@@ -99,3 +99,21 @@ def test_config_marker_override(tmp_path):
     img = terrain(5)
     dot(img, 50, 50, (200, 100, 50))
     assert read_minimap(img, loaded.marker_colors()).my_position == pytest.approx((50, 50))
+
+
+def test_real_free_market_entrance_screenshot():
+    from pathlib import Path
+
+    from PIL import Image
+
+    path = Path(__file__).parent / "fixtures" / "free_market_entrance.png"
+    full = np.asarray(Image.open(path).convert("RGB"))
+    # Calibrated region: the map picture only, without the title and frame.
+    img = full[96:222, 8:246]
+    reading = read_minimap(img)
+    # The yellow ball (me) sits bottom right, at about (191, 186) in the full image.
+    assert reading.my_position == pytest.approx((191 - 8, 186 - 96), abs=1.5)
+    # 14 red players, counted by hand: two overlapping pairs and one half
+    # hidden behind the portal ring.
+    assert len(reading.others) == 14
+    assert len(reading.portals) == 1
