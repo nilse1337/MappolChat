@@ -95,6 +95,7 @@ def cmd_read(cfg: Config, file: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="mappolchat")
     parser.add_argument("--config", type=Path, default=DEFAULT_PATH)
+    parser.add_argument("--no-update", action="store_true", help="niet automatisch updaten")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("calibrate", help="minimap-gebied aanwijzen")
     sub.add_parser("watch", help="positie live tonen")
@@ -102,6 +103,13 @@ def main(argv: list[str] | None = None) -> int:
     read = sub.add_parser("read", help="een opgeslagen minimap-plaatje uitlezen")
     read.add_argument("file", type=Path)
     args = parser.parse_args(argv)
+
+    if not args.no_update:
+        from .update import self_update
+
+        if self_update():
+            print("Nieuwe versie binnengehaald. Start het commando opnieuw.")
+            return 0
 
     cfg = Config.load(args.config)
     if args.command == "calibrate":

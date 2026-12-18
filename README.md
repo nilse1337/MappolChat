@@ -23,6 +23,10 @@ keer per seconde). Het leest of verandert niets in het geheugen van het spel.
    pip install -e .
    ```
 
+Installeer ook [Git](https://git-scm.com/download/win) en haal de code op met
+`git clone https://github.com/nilse1337/MappolChat.git`. Het programma haalt daarna bij elke
+start zelf de nieuwste versie binnen; je hoeft nooit zelf te pullen.
+
 ## Gebruiken
 
 Start MapleStory, ga in een map staan en voer uit:
