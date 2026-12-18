@@ -34,14 +34,14 @@ class MarkerColor:
         return np.all(diff <= self.tolerance, axis=-1)
 
 
-# Starting values. These are tuned from real screenshots; every one of them can
-# be overridden in config.json because servers and versions differ slightly.
+# Measured from a real GMS-style minimap (Free Market Entrance). Every one of
+# them can be overridden in config.json because servers and versions differ.
 DEFAULT_MARKERS: dict[str, MarkerColor] = {
-    "self": MarkerColor((255, 221, 0), 45),
-    "other": MarkerColor((255, 0, 0), 45),
-    "party": MarkerColor((0, 140, 255), 45),
-    "npc": MarkerColor((0, 220, 0), 45),
-    "portal": MarkerColor((120, 120, 255), 30),
+    "self": MarkerColor((255, 221, 68), 40),  # yellow ball
+    "other": MarkerColor((244, 0, 0), 45),  # red balls
+    "party": MarkerColor((0, 140, 255), 30),  # not yet seen in a real screenshot
+    "npc": MarkerColor((0, 221, 0), 40),  # green ovals
+    "portal": MarkerColor((25, 160, 220), 40),  # blue ring
 }
 
 
@@ -159,8 +159,8 @@ def same_map(a: int, b: int, max_distance: int = 6) -> bool:
 def read_minimap(
     img: np.ndarray,
     markers: dict[str, MarkerColor] | None = None,
-    min_dot: int = 2,
-    max_dot: int = 200,
+    min_dot: int = 8,
+    max_dot: int = 400,
 ) -> MinimapReading:
     """Read my dot, other players, party members and portals from a minimap image.
 
